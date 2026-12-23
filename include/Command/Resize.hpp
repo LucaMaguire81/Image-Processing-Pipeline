@@ -8,28 +8,25 @@
 #include "Command.hpp"
 #include "Image.hpp"
 
-namespace prog
-{
-    namespace command {
-        class Resize : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class Resize : public Command {
+  public:
+    Resize(int x, int y, int w, int h);
 
-            Resize(int x, int y, int w, int h);
+    ~Resize() override;
 
-            ~Resize() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
-
-        private:
-            int resize_x;
-            int resize_y;
-            int resize_w;
-            int resize_h;
-        };
-    }
-}
+  private:
+    int resize_x;
+    int resize_y;
+    int resize_w;
+    int resize_h;
+};
+} // namespace command
+} // namespace prog
 
 #endif // RESIZE_HPP

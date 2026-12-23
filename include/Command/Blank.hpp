@@ -5,26 +5,26 @@
 #ifndef PROJECT_BLANK_HPP
 #define PROJECT_BLANK_HPP
 
-#include "Command.hpp"
 #include "Color.hpp"
+#include "Command.hpp"
 
 namespace prog {
-    namespace command {
-        class Blank : public Command {
-        public:
-            Blank(int w, int h, Color &fill);
+namespace command {
+class Blank : public Command {
+  public:
+    Blank(int w, int h, Color& fill);
 
-            ~Blank();
+    ~Blank();
 
-            Image *apply(Image *img) override;
+    Image* apply(Image* img) override;
 
-            std::string toString() const override;
+    std::string toString() const override;
 
-        private:
-            int w;
-            int h;
-            Color fill;
-        };
-    }
-}
-#endif //PROJECT_BLANK_HPP
+  private:
+    int w;
+    int h;
+    Color fill;
+};
+} // namespace command
+} // namespace prog
+#endif // PROJECT_BLANK_HPP

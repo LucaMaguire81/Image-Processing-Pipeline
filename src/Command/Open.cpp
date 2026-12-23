@@ -2,37 +2,37 @@
 // Created by JBispo on 05/04/2025.
 //
 #include "Command/Open.hpp"
-#include "PNG.hpp"
 #include "Logger.hpp"
+#include "PNG.hpp"
 #include <cstdlib>
 #include <sstream>
 
 namespace prog {
 
-    namespace command {
-        Open::Open(std::string filename) : Command("Open"), filename(filename) {}
+namespace command {
+Open::Open(std::string filename) : Command("Open"), filename(filename) {}
 
-        Open::~Open() {}
+Open::~Open() {}
 
-        Image *Open::apply(Image *img) {
+Image* Open::apply(Image* img) {
 
-            // Dispose of previous image
-            delete img;
+    // Dispose of previous image
+    delete img;
 
-            img = loadFromPNG(filename);
+    img = loadFromPNG(filename);
 
-            if (!img) {
-                *Logger::err() << "Could not open file " << filename << "\n";
-                std::exit(1);
-            }
-
-            return img;
-        }
-
-        std::string Open::toString() const {
-            std::ostringstream ss;
-            ss << name() << " filename:" << filename;
-            return ss.str();
-        }
+    if (!img) {
+        *Logger::err() << "Could not open file " << filename << "\n";
+        std::exit(1);
     }
+
+    return img;
 }
+
+std::string Open::toString() const {
+    std::ostringstream ss;
+    ss << name() << " filename:" << filename;
+    return ss.str();
+}
+} // namespace command
+} // namespace prog

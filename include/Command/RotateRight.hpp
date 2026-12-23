@@ -8,22 +8,19 @@
 #include "Command.hpp"
 #include "Image.hpp"
 
-namespace prog
-{
-    namespace command {
-        class RotateRight : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class RotateRight : public Command {
+  public:
+    RotateRight();
 
-            RotateRight();
+    ~RotateRight() override;
 
-            ~RotateRight() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
-
-            std::string toString() const override;
-        };
-    }
-}
+    std::string toString() const override;
+};
+} // namespace command
+} // namespace prog
 
 #endif // ROTATERIGHT_HPP

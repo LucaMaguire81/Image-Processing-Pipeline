@@ -7,29 +7,26 @@
 
 #include "Command.hpp"
 #include "Image.hpp"
+#include <istream>
 #include <string>
 #include <vector>
-#include <istream>
 
-namespace prog
-{
-    namespace command {
-        class Chain : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class Chain : public Command {
+  public:
+    Chain(const std::vector<std::string>& filenames);
 
-            Chain(const std::vector<std::string>& filenames);
+    ~Chain() override;
 
-            ~Chain() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
-
-        private:
-            std::vector<std::string> filenames;
-        };
-    }
-}
+  private:
+    std::vector<std::string> filenames;
+};
+} // namespace command
+} // namespace prog
 
 #endif // CHAIN_HPP

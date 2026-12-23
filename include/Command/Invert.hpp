@@ -5,23 +5,22 @@
 #ifndef INVERT_HPP
 #define INVERT_HPP
 
+#include "Color.hpp"
 #include "Command.hpp"
 #include "Image.hpp"
-#include "Color.hpp"
 
-namespace prog
-{
-    namespace command {
-        class Invert : public Command {
-        public:
-            Invert();
+namespace prog {
+namespace command {
+class Invert : public Command {
+  public:
+    Invert();
 
-            ~Invert();
+    ~Invert();
 
-            Image *apply(Image *img) override;
+    Image* apply(Image* img) override;
 
-            std::string toString() const override;
-        };
-    }
-}
-#endif //INVERT_HPP
+    std::string toString() const override;
+};
+} // namespace command
+} // namespace prog
+#endif // INVERT_HPP

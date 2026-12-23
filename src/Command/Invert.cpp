@@ -3,45 +3,43 @@
 //
 
 #include "Command/Invert.hpp"
-#include "Image.hpp"
 #include "Color.hpp"
+#include "Image.hpp"
 #include <sstream>
 
 namespace prog {
 
-    namespace command {
+namespace command {
 
-        // Initializes the command with the name "invert".
-        Invert::Invert() : Command("invert") {}
+// Initializes the command with the name "invert".
+Invert::Invert() : Command("invert") {}
 
-        // Destructor.
-        Invert::~Invert() {}
+// Destructor.
+Invert::~Invert() {}
 
-        // Each color channel (red, green, blue) is inverted by subtracting it from 255.
-        Image *Invert::apply(Image *img)
-        {
-            for (int y = 0; y < img->height(); y++) {
-                for (int x = 0; x < img->width(); x++) {
+// Each color channel (red, green, blue) is inverted by subtracting it from 255.
+Image* Invert::apply(Image* img) {
+    for (int y = 0; y < img->height(); y++) {
+        for (int x = 0; x < img->width(); x++) {
 
-                    // Access the pixel at position (x, y).
-                    Color &color = img->at(x, y);
+            // Access the pixel at position (x, y).
+            Color& color = img->at(x, y);
 
-                    // Invert each color channel (R,G,B).
-                    color.red() = 255 - color.red();
-                    color.green() = 255 - color.green();
-                    color.blue() = 255 - color.blue();
-
-                }
-            }
-            return img;
+            // Invert each color channel (R,G,B).
+            color.red() = 255 - color.red();
+            color.green() = 255 - color.green();
+            color.blue() = 255 - color.blue();
         }
-
-        // Returns the string representation of this command.
-        std::string Invert::toString() const {
-            std::ostringstream ss;
-            ss << name();
-            return ss.str();
-        }
-
     }
+    return img;
 }
+
+// Returns the string representation of this command.
+std::string Invert::toString() const {
+    std::ostringstream ss;
+    ss << name();
+    return ss.str();
+}
+
+} // namespace command
+} // namespace prog

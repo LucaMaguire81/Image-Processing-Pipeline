@@ -8,26 +8,23 @@
 #include "Command.hpp"
 #include "Image.hpp"
 
-namespace prog
-{
-    namespace command {
-        class ScaleUp : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class ScaleUp : public Command {
+  public:
+    ScaleUp(int fx, int fy);
 
-            ScaleUp(int fx, int fy);
+    ~ScaleUp() override;
 
-            ~ScaleUp() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
-
-        private:
-            int factor_x;
-            int factor_y;
-        };
-    }
-}
+  private:
+    int factor_x;
+    int factor_y;
+};
+} // namespace command
+} // namespace prog
 
 #endif // SCALEUP_HPP

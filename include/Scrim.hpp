@@ -9,19 +9,19 @@
 #include <vector>
 
 namespace prog {
-    class Scrim {
-    private:
-        std::vector<Command *> commands;
+class Scrim {
+  private:
+    std::vector<Command*> commands;
 
-    public:
-        Scrim(std::vector<Command *> &commands);
+  public:
+    Scrim(std::vector<Command*>& commands);
 
-        ~Scrim();
+    ~Scrim();
 
-        Image *run(Image *img);
+    Image* run(Image* img);
 
-        Image *run();
-    };
-}
+    Image* run();
+};
+} // namespace prog
 
 #endif // SCRIM_HPP

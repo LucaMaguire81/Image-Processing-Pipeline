@@ -4,40 +4,39 @@
 #include <iostream>
 
 namespace prog {
-    typedef unsigned char rgb_value;
+typedef unsigned char rgb_value;
 
-    class Color {
-    private:
-        unsigned char r, g, b;
+class Color {
+  private:
+    unsigned char r, g, b;
 
-    public:
-        Color();
+  public:
+    Color();
 
-        Color(const Color &c);
+    Color(const Color& c);
 
-        Color(rgb_value r, rgb_value g, rgb_value b);
+    Color(rgb_value r, rgb_value g, rgb_value b);
 
-        // Explicit defaulted assignment keeps the copy operations consistent with
-        // the user-provided copy constructor (avoids a deprecated-copy warning).
-        Color &operator=(const Color &c) = default;
+    // Explicit defaulted assignment keeps the copy operations consistent with
+    // the user-provided copy constructor (avoids a deprecated-copy warning).
+    Color& operator=(const Color& c) = default;
 
-        rgb_value red() const;
+    rgb_value red() const;
 
-        rgb_value &red();
+    rgb_value& red();
 
-        rgb_value green() const;
+    rgb_value green() const;
 
-        rgb_value &green();
+    rgb_value& green();
 
-        rgb_value blue() const;
+    rgb_value blue() const;
 
-        rgb_value &blue();
-    };
-}
+    rgb_value& blue();
+};
+} // namespace prog
 
-std::istream &operator>>(std::istream &input, prog::Color &c);
+std::istream& operator>>(std::istream& input, prog::Color& c);
 
-std::ostream &operator<<(std::ostream &output, const prog::Color &c);
-
+std::ostream& operator<<(std::ostream& output, const prog::Color& c);
 
 #endif

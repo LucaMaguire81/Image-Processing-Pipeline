@@ -8,28 +8,25 @@
 #include "Command.hpp"
 #include "Image.hpp"
 
-namespace prog
-{
-    namespace command {
-        class Crop : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class Crop : public Command {
+  public:
+    Crop(int x, int y, int w, int h);
 
-            Crop(int x, int y, int w, int h);
+    ~Crop() override;
 
-            ~Crop() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
-
-        private:
-            int crop_x;
-            int crop_y;
-            int crop_w;
-            int crop_h;
-        };
-    }
-}
+  private:
+    int crop_x;
+    int crop_y;
+    int crop_w;
+    int crop_h;
+};
+} // namespace command
+} // namespace prog
 
 #endif // CROP_HPP

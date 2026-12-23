@@ -9,22 +9,21 @@
 #include <string>
 
 namespace prog {
-    namespace command {
-        class Save : public Command {
-        public:
-            Save(std::string filename);
+namespace command {
+class Save : public Command {
+  public:
+    Save(std::string filename);
 
-            ~Save();
+    ~Save();
 
-            Image *apply(Image *img) override;
+    Image* apply(Image* img) override;
 
-            std::string toString() const override;
+    std::string toString() const override;
 
-        private:
-            std::string filename;
-        };
-    }
-}
+  private:
+    std::string filename;
+};
+} // namespace command
+} // namespace prog
 
-
-#endif //PROJECT_SAVE_HPP
+#endif // PROJECT_SAVE_HPP

@@ -8,26 +8,23 @@
 #include "Command.hpp"
 #include "Image.hpp"
 
-namespace prog
-{
-    namespace command {
-        class Slide : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class Slide : public Command {
+  public:
+    Slide(int dx, int dy);
 
-            Slide(int dx, int dy);
+    ~Slide() override;
 
-            ~Slide() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
-
-        private:
-            int delta_x;
-            int delta_y;
-        };
-    }
-}
+  private:
+    int delta_x;
+    int delta_y;
+};
+} // namespace command
+} // namespace prog
 
 #endif // SLIDE_HPP

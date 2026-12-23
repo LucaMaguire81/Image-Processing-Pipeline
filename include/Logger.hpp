@@ -1,14 +1,14 @@
 //
 // Created by José Proença on 16/04/2025.
 //
-#include <iostream>
 #include <fstream>
+#include <iostream>
 #include <string>
 
 namespace prog {
-  class Logger {
+class Logger {
   public:
-    Logger(const Logger&) = delete; // forbid this constructor
+    Logger(const Logger&) = delete;            // forbid this constructor
     Logger& operator=(const Logger&) = delete; // forbid assignments to loggers
 
     static Logger& getInstance();
@@ -25,11 +25,11 @@ namespace prog {
     static std::ostream* err();
 
   private:
-    Logger() : out_(&std::cout), err_(&std::cerr) {}  // Default to std::cout and std::cerr
+    Logger() : out_(&std::cout), err_(&std::cerr) {} // Default to std::cout and std::cerr
     ~Logger() = default;
 
     std::ostream* out_;
     std::ostream* err_;
     std::string prefix;
-  };
-}
+};
+} // namespace prog

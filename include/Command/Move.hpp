@@ -8,26 +8,23 @@
 #include "Command.hpp"
 #include "Image.hpp"
 
-namespace prog
-{
-    namespace command {
-        class Move : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class Move : public Command {
+  public:
+    Move(int dx, int dy);
 
-            Move(int dx, int dy);
+    ~Move() override;
 
-            ~Move() override;
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
-
-        private:
-            int dx;
-            int dy;
-        };
-    }
-}
+  private:
+    int dx;
+    int dy;
+};
+} // namespace command
+} // namespace prog
 
 #endif // MOVE_HPP

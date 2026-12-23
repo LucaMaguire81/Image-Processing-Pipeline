@@ -9,22 +9,21 @@
 #include <string>
 
 namespace prog {
-    namespace command {
-        class Open : public Command {
-        public:
-            Open(std::string filename);
+namespace command {
+class Open : public Command {
+  public:
+    Open(std::string filename);
 
-            ~Open();
+    ~Open();
 
-            Image *apply(Image *img) override;
+    Image* apply(Image* img) override;
 
-            std::string toString() const override;
+    std::string toString() const override;
 
-        private:
-            std::string filename;
-        };
-    }
-}
+  private:
+    std::string filename;
+};
+} // namespace command
+} // namespace prog
 
-
-#endif //PROJECT_OPEN_HPP
+#endif // PROJECT_OPEN_HPP

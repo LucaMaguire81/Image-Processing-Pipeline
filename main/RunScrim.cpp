@@ -1,6 +1,6 @@
+#include "Image.hpp"
 #include "Scrim.hpp"
 #include "ScrimParser.hpp"
-#include "Image.hpp"
 #include <iostream>
 
 using std::cout;
@@ -23,11 +23,11 @@ int main(int argc, char** argv) {
             continue;
         }
 
-        prog::Image* img = scrim-> run(); // run Scrim
+        prog::Image* img = scrim->run(); // run Scrim
         cout << endl;
 
         delete scrim; // Dispose of the scrim
-        delete img; // Dispose of the image
+        delete img;   // Dispose of the image
     }
     cout << "==> Done :) " << endl;
     return 0;

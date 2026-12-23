@@ -5,24 +5,24 @@
 #include <vector>
 
 namespace prog {
-    class Image {
-    private:
-        int width_;
-        int height_;
-		std::vector<std::vector<Color>> image;
-    
-	public:
-        Image(int w, int h, const Color &fill = {255, 255, 255});
+class Image {
+  private:
+    int width_;
+    int height_;
+    std::vector<std::vector<Color>> image;
 
-        ~Image();
+  public:
+    Image(int w, int h, const Color& fill = {255, 255, 255});
 
-        int width() const;
+    ~Image();
 
-        int height() const;
+    int width() const;
 
-        Color &at(int x, int y);
+    int height() const;
 
-        const Color &at(int x, int y) const;
-    };
-}
+    Color& at(int x, int y);
+
+    const Color& at(int x, int y) const;
+};
+} // namespace prog
 #endif

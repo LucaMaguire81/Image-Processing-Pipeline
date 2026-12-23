@@ -5,30 +5,27 @@
 #ifndef REPLACE_HPP
 #define REPLACE_HPP
 
+#include "Color.hpp"
 #include "Command.hpp"
 #include "Image.hpp"
-#include "Color.hpp"
 
-namespace prog
-{
-    namespace command {
-        class Replace : public Command
-        {
-        public:
+namespace prog {
+namespace command {
+class Replace : public Command {
+  public:
+    Replace(Color target, Color replacer);
 
-            Replace(Color target, Color replacer);
+    ~Replace();
 
-            ~Replace();
+    Image* apply(Image* img) override;
 
-            Image *apply(Image *img) override;
+    std::string toString() const override;
 
-            std::string toString() const override;
+  private:
+    Color target;
+    Color replacer;
+};
+} // namespace command
+} // namespace prog
 
-        private:
-            Color target;
-            Color replacer;
-        };
-    }
-}
-
-#endif //REPLACE_HPP
+#endif // REPLACE_HPP
