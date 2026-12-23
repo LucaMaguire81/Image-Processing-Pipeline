@@ -1,0 +1,4 @@
+open input/lion.png
+to_gray_scale
+invert
+save docs/demo.png
