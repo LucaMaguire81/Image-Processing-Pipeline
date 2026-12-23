@@ -17,6 +17,10 @@ namespace prog {
 
         Color(rgb_value r, rgb_value g, rgb_value b);
 
+        // Explicit defaulted assignment keeps the copy operations consistent with
+        // the user-provided copy constructor (avoids a deprecated-copy warning).
+        Color &operator=(const Color &c) = default;
+
         rgb_value red() const;
 
         rgb_value &red();

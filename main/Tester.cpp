@@ -135,47 +135,45 @@ namespace prog {
       *Logger::out() << "Color tests passed!" << std::endl;
     }
 
-    void test_scrims(const string &spec) {
+    // Runs every .scrim test whose id contains `spec`, and returns the number of
+    // failures (0 means every test passed).
+    int test_scrims(const string &spec) {
       const fs::path dir_path = root_path + "/" + SCRIMS_FOLDER;
-
 
       if (!fs::is_directory(dir_path)) {
         *Logger::err() << "Unable to open scrims directory (" << (root_path + "/" + SCRIMS_FOLDER) << ")!" << std::endl;
-        return;
+        return failed_tests;
       }
 
       vector<string> scrims_to_execute;
 
       for (const auto &entry: fs::directory_iterator(dir_path)) {
-        // Not a regular file, ignore (
+        // Not a regular file, ignore
         if (!entry.is_regular_file()) {
           continue;
         }
 
-        // If given pattern is not in filename, ignore file
         string fname = entry.path().filename().string();
+
+        // Only consider .scrim files
+        if (fname.size() < 6 || fname.compare(fname.size() - 6, 6, ".scrim") != 0) {
+          continue;
+        }
+
+        // If the given pattern is not in the filename, ignore the file
         if (fname.find(spec) == string::npos) {
           continue;
         }
 
-        // Normalize path
-        for (char &ch: fname) {
-          if (ch == '\\') {
-            ch = '/';
-          }
-        }
-
-        // todo: only push if fname ends in .scrim
         string scrim = fname.substr(0, fname.find_last_of('.'));
         scrims_to_execute.push_back(scrim);
-        // std::cout << "Adding file " << scrim<< " from '" << entry << "'\n";
       }
 
       if (scrims_to_execute.empty()) {
         *Logger::out() << "No scrims matched the spec: " << spec << std::endl;
-        return;
+        return failed_tests;
       }
-      sort(scrims_to_execute.begin(), scrims_to_execute.end());
+      std::sort(scrims_to_execute.begin(), scrims_to_execute.end());
 
       *Logger::out() << "== " << scrims_to_execute.size() << " tests to execute  ==" << std::endl;
       for (const string &id: scrims_to_execute) {
@@ -186,19 +184,25 @@ namespace prog {
           << "Total tests: " << total_tests << std::endl
           << "Passed tests: " << passed_tests << std::endl
           << "Failed tests: " << failed_tests << std::endl;
+
+      return failed_tests;
     }
   };
 }
 
 int main(int argc, char **argv) {
-  --argc;
-  ++argv;
-  prog::TestDriver driver(argc == 2 ? argv[1] : ".");
-  string spec = argc >= 1 ? argv[0] : "";
+  // Usage: tester [root_path] [spec]
+  //   root_path defaults to the current directory, spec defaults to "" (all tests).
+  const string root = argc >= 2 ? argv[1] : ".";
+  const string spec = argc >= 3 ? argv[2] : "";
+
+  prog::TestDriver driver(root);
+
   if (spec == "Color") {
     prog::TestDriver::color_tests();
-  } else {
-    driver.test_scrims(spec);
+    return 0;
   }
-  return 0;
+
+  const int failed = driver.test_scrims(spec);
+  return failed == 0 ? 0 : 1;
 }

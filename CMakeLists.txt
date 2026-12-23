@@ -1,66 +1,56 @@
-cmake_minimum_required(VERSION 3.15)
-project(project)
+cmake_minimum_required(VERSION 3.16)
 
-# Define your common flags here
-set(COMMON_FLAGS "-g -Wall -pedantic -Wuninitialized -Werror")
-set(COMMON_CXX_FLAGS "-std=c++17")
+project(image_processing_pipeline
+        VERSION 1.0.0
+        DESCRIPTION "Scriptable RGB image editor driven by .scrim scripts"
+        LANGUAGES CXX)
 
-# Add sanitization flags if not on Windows
-if(NOT WIN32)
-    set(COMMON_FLAGS "${COMMON_FLAGS} -fsanitize=address -fsanitize=undefined")
-endif ()
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Apply the flags globally
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${COMMON_FLAGS} ${COMMON_CXX_FLAGS} ${EXTRA}")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${COMMON_FLAGS} ${EXTRA}")
+# Default to a Debug build when the user does not pick one (single-config generators).
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
+endif()
 
-# Adds all .cpp files inside the 'src' folder, recursively
-file(GLOB_RECURSE SOURCES_BASE CONFIGURE_DEPENDS "src/*.cpp")
+option(ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
-# Create runscrim executable
-add_executable(runscrim
-        ${SOURCES_BASE}
-        main/RunScrim.cpp
-)
+# --- Core library: every source file except the two entry points ---------------
+file(GLOB_RECURSE PROG_CORE_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
 
-# Create tester executable
-add_executable(tester
-        ${SOURCES_BASE}
-        main/Tester.cpp
-)
+add_library(prog_core STATIC ${PROG_CORE_SOURCES})
+target_include_directories(prog_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-target_include_directories(runscrim PRIVATE
-        include
-)
-target_include_directories(tester PRIVATE
-        include
-)
+# --- Warnings ------------------------------------------------------------------
+if(MSVC)
+    target_compile_options(prog_core PRIVATE /W4)
+else()
+    target_compile_options(prog_core PRIVATE -Wall -Wextra -pedantic)
+endif()
 
-# Add common linker flags
-target_link_libraries(runscrim m)
-target_link_libraries(tester m)
+# --- Sanitizers (AddressSanitizer + UndefinedBehaviorSanitizer) ----------------
+if(ENABLE_SANITIZERS AND NOT MSVC)
+    add_compile_options(-fsanitize=address -fsanitize=undefined -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address -fsanitize=undefined)
+endif()
 
-# List of files or directories to include in the zip
-set(FILES_TO_ZIP ${CMAKE_SOURCE_DIR}/include ${SOURCES_BASE})
+# --- Executables ---------------------------------------------------------------
+add_executable(runscrim main/RunScrim.cpp)
+target_link_libraries(runscrim PRIVATE prog_core)
 
-# Output zip file path
-set(ZIP_FILE ${CMAKE_BINARY_DIR}/delivery.zip)
+add_executable(tester main/Tester.cpp)
+target_link_libraries(tester PRIVATE prog_core)
 
-# Create the zip file using a custom command
-add_custom_command(
-    OUTPUT ${ZIP_FILE}
-    COMMAND ${CMAKE_COMMAND} -E tar "cf" ${ZIP_FILE} --format=zip ${FILES_TO_ZIP}
-    DEPENDS ${FILES_TO_ZIP}
-    COMMENT "Creating zip archive: ${ZIP_FILE}"
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
-    VERBATIM
-)
+# libm is a separate library on Linux (stb uses math functions).
+if(UNIX AND NOT APPLE)
+    target_link_libraries(prog_core PUBLIC m)
+endif()
 
-# Create a custom target that depends on the zip file
-add_custom_target(delivery  # ALL # add ALL to update delivery.zip with every compilation
-    DEPENDS ${ZIP_FILE}
-)
-
-# If you want to choose the compiler, when calling cmake use the following flags (clang in this case):
-# cmake <path to CMakeLists.txt, usually ..> -D CMAKE_C_COMPILER=clang -D CMAKE_CXX_COMPILER=clang++ 
-
+# --- Tests ---------------------------------------------------------------------
+enable_testing()
+# The scrims reference fixtures and outputs with paths relative to the project
+# root, so the test must run from there.
+add_test(NAME scrims
+         COMMAND tester ${CMAKE_CURRENT_SOURCE_DIR}
+         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
