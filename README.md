@@ -1,6 +1,6 @@
 # Image Processing Pipeline
 
-[![CI](https://github.com/LucaMaguire81/image-processing-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/LucaMaguire81/image-processing-pipeline/actions/workflows/ci.yml)
+[![CI](https://github.com/LucaMaguire81/Image-Processing-Pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/LucaMaguire81/Image-Processing-Pipeline/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
 
