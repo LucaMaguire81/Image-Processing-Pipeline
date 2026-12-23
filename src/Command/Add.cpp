@@ -31,6 +31,12 @@ namespace prog {
             // Load the overlay image from the provided filename.
             Image *source = loadFromPNG(filename);
 
+            // A missing or unreadable overlay is reported and skipped.
+            if (source == nullptr) {
+                *Logger::err() << "Error: could not load overlay image '" << filename << "'.\n";
+                return img;
+            }
+
             // Get dimensions of both images.
             int src_width = source->width();
             int src_height = source->height();

@@ -29,9 +29,9 @@ namespace prog {
             int src_end_x = std::min(old_width, crop_x + crop_w);
             int src_end_y = std::min(old_height, crop_y + crop_h);
 
-            // Calculate the dimensions of the new cropped image.
-            int new_width = src_end_x - src_start_x;
-            int new_height = src_end_y - src_start_y;
+            // Calculate the dimensions of the new cropped image (never negative).
+            int new_width = std::max(0, src_end_x - src_start_x);
+            int new_height = std::max(0, src_end_y - src_start_y);
 
             // Create new image.
             Image* new_img = new Image(new_width, new_height, Color());

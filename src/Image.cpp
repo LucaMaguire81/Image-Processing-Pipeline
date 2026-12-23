@@ -1,19 +1,25 @@
 #include "Image.hpp"
 
 namespace prog {
-    Image::Image(int w, int h, const Color &fill) {
-        image.resize(h, std::vector<Color>(w, fill));
+    Image::Image(int w, int h, const Color &fill) : width_(w), height_(h) {
+        // An image must have non-negative dimensions; anything else becomes 0x0.
+        if (w > 0 && h > 0) {
+            image.resize(h, std::vector<Color>(w, fill));
+        } else {
+            width_ = 0;
+            height_ = 0;
+        }
     }
 
     Image::~Image() {
     }
 
     int Image::width() const {
-        return static_cast<int>(image[0].size());
+        return width_;
     }
 
     int Image::height() const {
-        return static_cast<int>(image.size());
+        return height_;
     }
 
     Color &Image::at(int x, int y) {

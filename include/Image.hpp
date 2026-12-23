@@ -7,6 +7,8 @@
 namespace prog {
     class Image {
     private:
+        int width_;
+        int height_;
 		std::vector<std::vector<Color>> image;
     
 	public:

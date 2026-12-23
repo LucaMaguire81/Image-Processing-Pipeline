@@ -40,15 +40,17 @@ namespace prog {
             int copy_width = src_end_x - src_start_x;
             int copy_height = src_end_y - src_start_y;
 
-            // Ensure the copy region is valid.
-            if (copy_width > 0 && copy_height > 0) {
+            // Ensure the copy region and the destination are valid.
+            if (resize_w > 0 && resize_h > 0 && copy_width > 0 && copy_height > 0) {
                  for (int y = 0; y < copy_height; ++y) {
                      for (int x = 0; x < copy_width; ++x) {
                          int src_x = src_start_x + x;
                          int src_y = src_start_y + y;
                          int dst_x = dst_start_x + x;
                          int dst_y = dst_start_y + y;
-                         new_img->at(dst_x, dst_y) = img->at(src_x, src_y);
+                         if (dst_x >= 0 && dst_x < resize_w && dst_y >= 0 && dst_y < resize_h) {
+                             new_img->at(dst_x, dst_y) = img->at(src_x, src_y);
+                         }
                      }
                  }
             }

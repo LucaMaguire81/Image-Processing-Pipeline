@@ -20,6 +20,11 @@ namespace prog {
             int width = img->width();
             int height = img->height();
 
+            // Nothing to slide on an empty image (also avoids a modulo by zero).
+            if (width <= 0 || height <= 0) {
+                return img;
+            }
+
             // Create a new image to store the result of the slide.
             Image* new_img = new Image(width, height, Color());
 
